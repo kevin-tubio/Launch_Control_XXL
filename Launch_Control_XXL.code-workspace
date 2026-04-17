@@ -1,0 +1,41 @@
+{
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "Deploy",
+				"type": "shell",
+				"command": "${workspaceFolder}/scripts/deploy.bat",
+				"args": [
+					"${workspaceFolder}/src",
+					"${env:HOME}/Music/Ableton/User Library/Remote Scripts"
+				],
+				"presentation": {
+					"reveal": "always"
+				},
+				"group": "build"
+			}
+		]
+	},
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../AbletonLive11_MIDIRemoteScripts",
+			"name": "Live 11 remote scripts"
+		},
+		{
+			"path": "../AbletonLive12.1_MIDIRemoteScripts",
+			"name": "Live 12 remote scripts"
+		}
+	],
+	"settings": {
+		"python.autoComplete.extraPaths": [
+			"../AbletonLive11_MIDIRemoteScripts",
+		],
+		"python.analysis.extraPaths": [
+			"../AbletonLive11_MIDIRemoteScripts",
+		]
+	}
+}
