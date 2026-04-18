@@ -88,6 +88,7 @@ class MixerComponent(MixerComponentBase):
                 button.set_on_off_values('Mixer.ArmSelected', 'Mixer.ArmUnselected')
             strip.set_arm_button(button)
 
+
 class ChannelStripComponent(ChannelStripComponentBase):
     send_lights = control_list(
         ButtonControl,
@@ -114,3 +115,17 @@ class ChannelStripComponent(ChannelStripComponentBase):
         num_sends = self._mixer.num_sends
         for row, light in enumerate(self.send_lights):
             light.enabled = bool(track) and send_index + row < num_sends
+
+    def _select_value(self, value):
+        if not self.is_enabled() or not value:
+            return
+
+        previous_track = self.song().view.selected_track
+
+        super()._select_value(value)
+        track = self._track
+        if track is None or track != previous_track:
+            return
+
+        if track.is_foldable:
+            track.fold_state = not track.fold_state
