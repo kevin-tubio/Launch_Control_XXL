@@ -66,8 +66,6 @@ class MixerComponent(MixerComponentBase):
 
     def set_track_select_buttons(self, buttons):
         for strip, button in zip_longest(self._channel_strips, buttons or []):
-            if button:
-                button.set_on_off_values('Mixer.TrackSelected', 'Mixer.TrackUnselected')
             strip.set_select_button(button)
 
     def set_solo_buttons(self, buttons):
@@ -103,8 +101,20 @@ class ChannelStripComponent(ChannelStripComponentBase):
         self._mixer = mixer
 
     def set_track(self, track):
+        if track is not None and track.is_foldable and self._select_button is not None:
+            self._select_button.set_on_off_values('Mixer.GroupTrackSelected', 'Mixer.GroupTrackUnselected')
+
+        elif self._select_button is not None:
+            self._select_button.set_on_off_values('Mixer.TrackSelected', 'Mixer.TrackUnselected')
+
         super().set_track(track)
         self.update_send_lights()
+
+    def set_select_button(self, button):
+        if button:
+            button.set_on_off_values('Mixer.TrackSelected', 'Mixer.TrackUnselected')
+
+        super().set_select_button(button)
 
     def update_send_lights(self):
         track = self.track
